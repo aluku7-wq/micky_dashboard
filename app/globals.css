@@ -1,26 +1,187 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background surfaces */
+  --background: #e9eaea; /* Main page background */
+  --surface: #ffffff; /* Card / container background */
+  --surface-hover: #22c55e28; /* Hover state for surfaces */
+  --surface-muted: #f4f4f4; /* Disabled / subtle surface */
+
+  /* 
+  | Text Colors
+  */
+  --foreground: #5f5e5e; /* Default body text */
+  --title: #4d4c4c; /* Headings */
+  --foreground-muted: #868686; /* Secondary text */
+  --foreground-inverse: #ffffff; /* Text on dark backgrounds */
+
+  /* 
+  | Action Colors
+  | Used for buttons, links, and interactive UI
+  */
+  --action: #22c55e; /* Primary brand color */
+  --action-hover: #16a34a; /* Hover state */
+  --action-active: #19a04b; /* Active / pressed state */
+
+  /* 
+  | Border Colors
+  */
+  --border: #e5e7eb; /* Default border */
+  --border-muted: #f1f5f9; /* Subtle border */
+  --border-focus: #22c55e; /* Focus outline (matches brand color) */
+
+  /* 
+  | Status Colors
+  | Used for alerts, badges, notifications, etc.
+  */
+  --status-success-bg: #dcfce7;
+  --status-success-text: #15803d;
+
+  --status-warning-bg: #fef3c7;
+  --status-warning-text: #a16207;
+
+  --status-error-bg: #fee2e2;
+  --status-error-text: #e35050;
+
+  --status-info-bg: #dbeafe;
+  --status-info-text: #1d4ed8;
 }
 
+/* 
+|--------------------------------------------------------------------------
+| Dark Theme Overrides
+|--------------------------------------------------------------------------
+| When the attribute data-theme="dark" is applied to the HTML
+| or body element, these variables override the default values.
+|
+| Example:
+| <html data-theme="dark">
+|
+| This enables full dark mode support using the same variables.
+*/
+[data-theme='dark'] {
+  --background: #070c21;
+  --surface: #131a33;
+  --surface-hover: #22c55e28;
+  --surface-muted: #1e293b;
+
+  --foreground: #c7c7c7;
+  --title: #ffffff;
+  --foreground-muted: #94a3b8;
+  --foreground-inverse: #020617;
+
+  --action: #07b948;
+  --action-hover: #16a34a;
+  --action-active: #00bb45;
+
+  --border: #334155b6;
+  --border-muted: #1e293b;
+  --border-focus: #22c55e;
+}
+
+/* 
+|--------------------------------------------------------------------------
+| Tailwind Theme Mapping
+|--------------------------------------------------------------------------
+| The @theme inline directive exposes the CSS variables above
+| as Tailwind theme colors so they can be used with utilities like:
+|
+| bg-background
+| text-foreground
+| border-border
+| bg-action
+|
+| This keeps Tailwind utilities connected to the design system.
+*/
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-muted: var(--surface-muted);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Text */
+  --color-foreground: var(--foreground);
+  --color-title: var(--title);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-inverse: var(--foreground-inverse);
+
+  /* Actions */
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-active: var(--action-active);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-muted: var(--border-muted);
+  --color-border-focus: var(--border-focus);
+
+  /* Status colors */
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-error-bg: var(--status-error-bg);
+  --color-status-error-text: var(--status-error-text);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-text: var(--status-info-text);
+
+  /* Custom fonts exposed to Tailwind */
+  --font-poppins: var(--font-poppins);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.PhoneInput input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+}
+.PhoneInput input:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.PhoneInputCountrySelect {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+.PhoneInput input:-webkit-autofill,
+.PhoneInput input:-webkit-autofill:hover,
+.PhoneInput input:-webkit-autofill:focus,
+.PhoneInput input:-webkit-autofill:active select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: inherit !important;
+  caret-color: inherit;
+
+  /* Prevents background flash */
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* 
+|--------------------------------------------------------------------------
+| Scrollbar Hide Utility
+|--------------------------------------------------------------------------
+| Hides scrollbars across all major browsers while
+| still allowing scrolling.
+|
+| Useful for carousels or horizontal scroll containers.
+*/
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
